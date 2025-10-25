@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>.delUp{
+    background-color: #0056b3;
+    color : white;} 
+    a{color: white;
+    text-decoration: none;}
+    </style>
+
+<div class="container mt-3">
+    <h1>le catalogue de produits</h1>
+    <a href="{% url 'products_create' %}"><i class="fa-regular fa-pen">Create</i></a>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Identifient</th>
+                <th>nom</th>
+                <th>categorie</th>
+                <th>prix</th>
+                <th>action</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for produit in produits %}
+            <tr>
+                <td>{{produit.id}}</td>
+                <td>{{produit.name}}</td>
+                <td>{{produit.categorie}}</td>
+                <td>{{produit.price}}</td>
+                <td>
+                    <a  href="{% url 'product_update' produit.id %}"><i class="fa-regular fa-pen">Update</i></a>
+                   <a  href="{% url 'product_delete' produit.id %}"><i class="fa-regular fa-pen">delete</i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+
+
+
+    </table> 
+
+
+
+
+    {% endblock %}
+
+
+
+
+
+
+
+
+</div>
